@@ -27,8 +27,8 @@ body {
     background-color: var(--third-color);
 }
 
-button, #buttons {
-    border: 2px solid #FFF;
+#buttons {
+    background-color: var(--text-color);
 }
 
 .number {
