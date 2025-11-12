@@ -7,34 +7,42 @@
         <link rel="stylesheet" href="styles/colors.css">
         <title>Calculatrice</title>
 	</head>
-	<body>
-        <div id="calculator">
-            <div id="calc-content">
-                <p id="previous" class="previous"></p>
-                <p id="current" class="current"></p>
-            </div>
-            <div id="buttons">
-                <button class="number" onclick="appendToDisplay(1)">1</button>
-                <button class="number" onclick="appendToDisplay(2)">2</button>
-                <button class="number" onclick="appendToDisplay(3)">3</button>
-                <button class="number" onclick="appendToDisplay(4)">4</button>
-                <button class="number" onclick="appendToDisplay(5)">5</button>
-                <button class="number" onclick="appendToDisplay(6)">6</button>
-                <button class="number" onclick="appendToDisplay(7)">7</button>
-                <button class="number" onclick="appendToDisplay(8)">8</button>
-                <button class="number" onclick="appendToDisplay(9)">9</button>
-                <button class="number" onclick="appendToDisplay(0)">0</button>
-                <button class="number" onclick="appendToDisplay('.')">.</button>
-                <button class="calc add" onclick="selectOperand('+')">+</button>
-                <button class="calc soustra" onclick="selectOperand('-')">-</button>
-                <button class="calc multi" onclick="selectOperand('*')">*</button>
-                <button class="calc divide" onclick="selectOperand('/')">/</button>
-                <button class="calc equal" onclick="calculate()">=</button>
-                <button class="action del" onclick="clear()">DEL</button>
-                <button class="action ac" onclick="clearAll()">AC</button>
+	<body class="light-mode">
+        <div class="buttons-mode">
+            <button onclick="setMode('light')">L</button>
+            <button onclick="setMode('dark')">D</button>
+            <button onclick="setMode('unicorn')">U</button>
+        </div>
+        <div id="calculator-content">
+            <div id="calculator">
+                <div id="calc-content">
+                    <p id="previous" class="previous"></p>
+                    <p id="current" class="current"></p>
+                </div>
+                <div id="buttons">
+                    <button class="number" onclick="appendToDisplay(1)">1</button>
+                    <button class="number" onclick="appendToDisplay(2)">2</button>
+                    <button class="number" onclick="appendToDisplay(3)">3</button>
+                    <button class="number" onclick="appendToDisplay(4)">4</button>
+                    <button class="number" onclick="appendToDisplay(5)">5</button>
+                    <button class="number" onclick="appendToDisplay(6)">6</button>
+                    <button class="number" onclick="appendToDisplay(7)">7</button>
+                    <button class="number" onclick="appendToDisplay(8)">8</button>
+                    <button class="number" onclick="appendToDisplay(9)">9</button>
+                    <button class="number" onclick="appendToDisplay(0)">0</button>
+                    <button class="number" onclick="appendToDisplay('.')">.</button>
+                    <button class="calc add" onclick="selectOperand('+')">+</button>
+                    <button class="calc soustra" onclick="selectOperand('-')">-</button>
+                    <button class="calc multi" onclick="selectOperand('*')">*</button>
+                    <button class="calc divide" onclick="selectOperand('/')">/</button>
+                    <button class="calc equal" onclick="calculate()">=</button>
+                    <button class="action del" onclick="clear()">DEL</button>
+                    <button class="action ac" onclick="clearAll()">AC</button>
+                </div>
             </div>
         </div>
-        
+
         <script src="script.js"></script>
+        <script src="theme.js"></script>
 	</body>
 </html>

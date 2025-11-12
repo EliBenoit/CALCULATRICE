@@ -1,5 +1,5 @@
 /*THEME COLORS*/
-:root {
+.light-mode {
   --text-color: #f0ffff;
   --primary-color:#69d5e0;
   --secondary-color:#1c7287;
@@ -7,7 +7,7 @@
   --forth-color: #c5f8fa;
 }
 
-.darkMode {
+.dark-mode {
   --text-color: #f0ffff;
   --primary-color:#328491;
   --secondary-color:#3a6b70;
@@ -15,7 +15,7 @@
   --forth-color: #4b9199;
 }
 
-.unicornMode {
+.unicorn-mode {
     --text-color: #000;
     --primary-color:#ef476f;
     --secondary-color:#ffd166;
@@ -45,7 +45,7 @@ body {
     background-color: var(--text-color);
 }
 
-button:hover{
+#buttons > button:hover{
     border: 3px solid var(--text-color);
 }
 

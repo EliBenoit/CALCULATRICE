@@ -1,4 +1,9 @@
-body {
+#buttons-mode {
+    height: 10%;
+}
+
+#calculator-content {
+    height: 90%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -23,7 +28,7 @@ body {
     text-align: right;
 }
 
-.current, button {
+.current, #buttons > button {
     font-size: 2.5rem;
 }
 
@@ -32,7 +37,7 @@ body {
     font-weight: 400;
 }
 
-#calc-content, button {
+#calc-content, #buttons > button {
     font-weight: 600;
 }
 
@@ -46,7 +51,7 @@ body {
     border-radius: 0 0 50px 50px;
 }
 
-button {
+#buttons > button {
     border: none;
     display: inline-block;
     transition-duration: 0.3s;
@@ -56,17 +61,17 @@ button {
     text-transform: uppercase;
 }
 
-button:hover {
+#buttons > button:hover {
     cursor: pointer;
     z-index: 100;
     transform: scale(1.2);
 }
 
-button:nth-child(16) {
+#buttons > button:nth-child(16) {
     border-radius: 0 0 50px 0;
 }
 
-button:nth-child(17) {
+#buttons > button:nth-child(17) {
     border-radius: 0 0 0 50px;
 }
 
