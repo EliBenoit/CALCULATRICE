@@ -1,0 +1,99 @@
+#switch-theme {
+    height: 90px;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+#switch-theme > button {
+    height: 50px;
+    width: 50px;
+    padding: 5px;
+    border-radius: 50%;
+    border-style: unset;
+    cursor: pointer;
+}
+
+#switch-theme > button > svg {
+    height: 30px;
+}
+
+#switch-theme > button:hover > svg {
+    height: 26px;
+}
+
+/*SPARKLES*/
+#unicorn {
+    position: relative;
+    transition: all .3s ease-in-out;
+}
+
+.star-1,
+.star-2,
+.star-3,
+.star-4 {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 0 0 #fffdef);
+    z-index: -5;
+    transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
+}
+.star-1 {
+    top: 45%;
+    left: 45%;
+    width: 15px;
+}
+
+.star-2 {
+    top: 40%;
+    left: 40%;
+    width: 5px;
+}
+
+.star-3 {
+    top: 20%;
+    left: 40%;
+    width: 8px;
+}
+
+.star-4 {
+    top: 45%;
+    left: 45%;
+    width: 15px;
+}
+
+#unicorn:hover .star-1,
+#unicorn:hover .star-2,
+#unicorn:hover .star-3,
+#unicorn:hover .star-4 {
+    position: absolute;
+    height: auto;
+    filter: drop-shadow(0 0 10px #fffdef);
+    z-index: 2;
+}
+
+#unicorn:hover .star-1 {
+    top: -25%;
+    left: 10%;
+    width: 15px;
+}
+
+#unicorn:hover .star-2 {
+    top: 65%;
+    left: 20%;
+    width: 6px;
+}
+
+#unicorn:hover .star-3 { 
+    top: 30%;
+    left: 75%;
+    width: 8px;
+}
+
+#unicorn:hover .star-4 { 
+    top: 75%;
+    left: 65%;
+    width: 13px;
+}
