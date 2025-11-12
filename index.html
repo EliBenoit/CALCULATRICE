@@ -11,88 +11,68 @@
         <div id="calculator">
             <div id="calc-content">
                 <p id="previous" class="previous"></p>
-                <p id="current" class="current">0</p>
+                <p id="current" class="current"></p>
             </div>
             <div id="buttons">
-                <button class="number" onclick="btnClicked(1)">1</button>
-                <button class="number" onclick="btnClicked(2)">2</button>
-                <button class="number" onclick="btnClicked(3)">3</button>
-                <button class="number" onclick="btnClicked(4)">4</button>
-                <button class="number" onclick="btnClicked(5)">5</button>
-                <button class="number" onclick="btnClicked(6)">6</button>
-                <button class="number" onclick="btnClicked(7)">7</button>
-                <button class="number" onclick="btnClicked(8)">8</button>
-                <button class="number" onclick="btnClicked(9)">9</button>
-                <button class="number" onclick="btnClicked(0)">0</button>
-                <button class="number" onclick="btnClicked('.')">.</button>
-                <button class="calc add" onclick="btnClicked('+')">+</button>
-                <button class="calc soustra" onclick="btnClicked('-')">-</button>
-                <button class="calc multi" onclick="btnClicked('*')">*</button>
-                <button class="calc divide" onclick="btnClicked('/')">/</button>
-                <button class="calc equal" onclick="btnClicked('=')">=</button>
-                <button class="action del" onclick="btnClicked('DEL')">DEL</button>
-                <button class="action ac" onclick="btnClicked('AC')">AC</button>
+                <button class="number" onclick="appendToDisplay(1)">1</button>
+                <button class="number" onclick="appendToDisplay(2)">2</button>
+                <button class="number" onclick="appendToDisplay(3)">3</button>
+                <button class="number" onclick="appendToDisplay(4)">4</button>
+                <button class="number" onclick="appendToDisplay(5)">5</button>
+                <button class="number" onclick="appendToDisplay(6)">6</button>
+                <button class="number" onclick="appendToDisplay(7)">7</button>
+                <button class="number" onclick="appendToDisplay(8)">8</button>
+                <button class="number" onclick="appendToDisplay(9)">9</button>
+                <button class="number" onclick="appendToDisplay(0)">0</button>
+                <button class="number" onclick="appendToDisplay('.')">.</button>
+                <button class="calc add" onclick="selectOperand('+')">+</button>
+                <button class="calc soustra" onclick="selectOperand('-')">-</button>
+                <button class="calc multi" onclick="selectOperand('*')">*</button>
+                <button class="calc divide" onclick="selectOperand('/')">/</button>
+                <button class="calc equal" onclick="calculate()">=</button>
+                <button class="action del" onclick="clear()">DEL</button>
+                <button class="action ac" onclick="clearAll()">AC</button>
             </div>
         </div>
         
         <script>
-            const setCurrentContent = (newContent, isResetCurrent) => {
-                const previousCurrentContent =  document.getElementById("current").innerHTML;
-                const isPreviousZero = previousCurrentContent === '0' & newContent !== ".";
-                if(isPreviousZero | isResetCurrent) {
-                    document.getElementById("current").innerHTML = `${newContent}`;
-                } else {
-                    document.getElementById("current").innerHTML = `${previousCurrentContent}${newContent}`;
-                }
-            ;}   
+            let resetDisplayValue = false;
+            let displayValue = document.getElementById("current");
+            let previousDisplayValue = document.getElementById("previous");
             
-            const getPreviousContent = () => {
-                return document.getElementById("previous");
+           function clear() {
+                displayValue.innerHTML = "";
+           }
+
+           function clearAll () {
+                clear();
+                previousDisplayValue.innerHTML = "";
+           }
+
+            function appendToDisplay(value) {
+                if (resetDisplayValue) {
+                    clearAll()
+                    resetDisplayValue = false;
+                }
+                displayValue.innerHTML = `${displayValue.innerHTML}${value}`;
             }
 
-            const setPreviousContent = (operands, isResetPrevious) => {
-                const previousContent = getPreviousContent();
-                const currentContent =  document.getElementById("current").innerHTML;
-
-                if(isResetPrevious) {
-                    previousContent.innerHTML = "";
-                    resetPrevious = false;
-                } else { 
-                    previousContent.innerHTML = `${previousContent.innerHTML} ${currentContent} ${operands}`;
-                }
-            };
-
-            const isOperands = (value) => {
-                return ["+", "-", "*", "/", "="].includes(value);
-            };
-
-            const getResult = (value) => {
-                setPreviousContent(value);
-                const operation = getPreviousContent().innerHTML.replace("=", "");
-                setCurrentContent(eval(operation), true);
-                resetPrevious = true;
-            };
-
-            let resetCurrent = false;
-            let resetPrevious = false;
-            function btnClicked(value) {
-                const isNumberOrDot = typeof value === 'number' | value === ".";
-                if (isNumberOrDot) {
-                    setCurrentContent(value, resetCurrent);
-                    if (resetPrevious) {
-                        setPreviousContent("", resetPrevious)
-                    }
-                    resetCurrent = false;
-                } else {
-                    resetCurrent = true;
-                    if (value === "=") {
-                        getResult(value);
-                        resetPrevious = true;
-                    } else {
-                        setPreviousContent(value, resetPrevious);
-                    }
-                }
+            function selectOperand(operand) {
+                previousDisplayValue.innerHTML  = `${previousDisplayValue.innerHTML}${displayValue.innerHTML} ${operand} `;
+                displayValue.innerHTML = "";
             }
+           
+            function calculate() {
+                try {
+                    const operation = `${previousDisplayValue.innerHTML}${displayValue.innerHTML}`;
+                    previousDisplayValue.innerHTML = operation;
+                    const result = eval(operation);
+                    displayValue.innerHTML = result;
+                    resetDisplayValue = true;
+                } catch {
+                    displayValue.innerHTML = "Error";
+                }
+           }
         </script>
 	</body>
 </html>
