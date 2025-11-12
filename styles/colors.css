@@ -5,6 +5,7 @@
   --secondary-color:#1c7287;
   --third-color: #092d3b;
   --forth-color: #c5f8fa;
+  --sparkle-color:#ff8800;
 }
 
 .dark-mode {
@@ -13,6 +14,7 @@
   --secondary-color:#3a6b70;
   --third-color: #192527;
   --forth-color: #4b9199;
+  --sparkle-color:#fcf6bd;
 }
 
 .unicorn-mode {
@@ -21,6 +23,7 @@
     --secondary-color:#ffd166;
     --third-color: #06d6a0;
     --forth-color: #996AF7;
+    --sparkle-color:#ffd166;
 }
 
 /*COLOR APPLICATION*/
@@ -42,7 +45,11 @@ body {
 }
 
 #switch-theme > button:hover {
-    background-color: var(--third-color);
+  background-color: var(--third-color);
+}
+
+#switch-theme > #unicorn > div > svg {
+    fill:var(--sparkle-color);
 }
 
 #switch-theme > button > svg {
