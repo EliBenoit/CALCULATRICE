@@ -28,6 +28,10 @@
     font-size: 2.5rem;
 }
 
+#current {
+    height: 2.5rem;
+}
+
 #previous {
     font-size: 1.3rem;
     font-weight: 400;
