@@ -7,6 +7,7 @@
   --secondary-color:#1c7287;
   --third-color: #092d3b;
   --forth-color: #c5f8fa;
+  --fith-color: #000;
 }
 
 /*Colors application*/
@@ -27,14 +28,42 @@ body {
     background-color: var(--third-color);
 }
 
+.action:hover {
+ background: linear-gradient(
+        90deg,
+        var(--third-color) 35%,
+        var(--fith-color) 98%
+    );
+}
+
 #buttons {
     background-color: var(--text-color);
+}
+
+button:hover{
+    border: 3px solid var(--text-color);
 }
 
 .number {
     background-color: var(--primary-color);
 }
 
+.number:hover{
+    background: linear-gradient(
+        90deg,
+        var(--primary-color) 35%,
+        var(--secondary-color) 98%
+    );
+}
+
 .calc {
     background-color: var(--secondary-color);
+}
+
+.calc:hover {
+    background: linear-gradient(
+        90deg,
+        var(--secondary-color) 35%,
+        var(--third-color) 98%
+    );
 }
