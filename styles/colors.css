@@ -1,6 +1,6 @@
 /*THEME COLORS*/
 .light-mode {
-  --text-color: #f0ffff;
+  --text-color: #f0fffe;
   --primary-color:#69d5e0;
   --secondary-color:#1c7287;
   --third-color: #092d3b;
@@ -35,6 +35,18 @@ body {
         var(--primary-color) 40%,
         var(--third-color) 100%
     );
+}
+
+#switch-theme > button {
+    background-color: var(--secondary-color);
+}
+
+#switch-theme > button:hover {
+    background-color: var(--third-color);
+}
+
+#switch-theme > button > svg {
+    fill:var(--text-color);
 }
 
 #calculator, .action {
