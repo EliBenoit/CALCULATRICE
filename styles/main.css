@@ -20,6 +20,7 @@ body {
     justify-self: end;
     align-self: end;
     padding: 20px;
+    text-align: right;
 }
 
 .current, button {
