@@ -1,16 +1,29 @@
-/*LIGHT THEME*/
-
-/* Variables definition*/
+/*THEME COLORS*/
 :root {
-  --text-color: #FFF;
+  --text-color: #f0ffff;
   --primary-color:#69d5e0;
   --secondary-color:#1c7287;
   --third-color: #092d3b;
   --forth-color: #c5f8fa;
-  --fith-color: #000;
 }
 
-/*Colors application*/
+.darkMode {
+  --text-color: #f0ffff;
+  --primary-color:#328491;
+  --secondary-color:#3a6b70;
+  --third-color: #192527;
+  --forth-color: #4b9199;
+}
+
+.unicornMode {
+    --text-color: #000;
+    --primary-color:#ef476f;
+    --secondary-color:#ffd166;
+    --third-color: #06d6a0;
+    --forth-color: #996AF7;
+}
+
+/*COLOR APPLICATION*/
 * {
     color: var(--text-color);
 }
