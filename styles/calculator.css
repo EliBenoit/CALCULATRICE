@@ -24,11 +24,11 @@
     text-align: right;
 }
 
-.current, #buttons > button {
+#current, #buttons > button {
     font-size: 2.5rem;
 }
 
-.previous {
+#previous {
     font-size: 1.3rem;
     font-weight: 400;
 }
