@@ -2,12 +2,12 @@
 let displayValue = document.getElementById("current");
 let previousDisplayValue = document.getElementById("previous");
             
-function clear() {
+function clearCurrent() {
     displayValue.innerHTML = "";
 }
 
 function clearAll () {
-    clear();
+    clearCurrent();
     previousDisplayValue.innerHTML = "";
 }
 
