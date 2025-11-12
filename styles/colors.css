@@ -28,14 +28,6 @@ body {
     background-color: var(--third-color);
 }
 
-.action:hover {
- background: linear-gradient(
-        90deg,
-        var(--third-color) 35%,
-        var(--fith-color) 98%
-    );
-}
-
 #buttons {
     background-color: var(--text-color);
 }
@@ -48,22 +40,7 @@ button:hover{
     background-color: var(--primary-color);
 }
 
-.number:hover{
-    background: linear-gradient(
-        90deg,
-        var(--primary-color) 35%,
-        var(--secondary-color) 98%
-    );
-}
-
 .calc {
     background-color: var(--secondary-color);
 }
 
-.calc:hover {
-    background: linear-gradient(
-        90deg,
-        var(--secondary-color) 35%,
-        var(--third-color) 98%
-    );
-}
