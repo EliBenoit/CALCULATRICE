@@ -1,0 +1,40 @@
+/*LIGHT THEME*/
+
+/* Variables definition*/
+:root {
+  --text-color: #FFF;
+  --primary-color:#69d5e0;
+  --secondary-color:#1c7287;
+  --third-color: #092d3b;
+  --forth-color: #c5f8fa;
+}
+
+/*Colors application*/
+* {
+    color: var(--text-color);
+}
+
+body {
+    background: linear-gradient(
+        140deg,
+        var(--forth-color) 0%,
+        var(--primary-color) 40%,
+        var(--third-color) 100%
+    );
+}
+
+#calculator, .action {
+    background-color: var(--third-color);
+}
+
+button, #buttons {
+    border: 2px solid #FFF;
+}
+
+.number {
+    background-color: var(--primary-color);
+}
+
+.calc {
+    background-color: var(--secondary-color);
+}
