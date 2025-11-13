@@ -11,18 +11,18 @@ function clearAll () {
     previousDisplayValue.innerHTML = "";
 }
 
-function lastCharIsOperand() {
-    const previousValue = previousDisplayValue.innerHTML;
-    const lastChar = previousValue[previousValue.length - 1];
-    return ["+", "-", "*","/"].includes(lastChar)
-}
-
 function appendToDisplay(value) {
     if (resetDisplayValue) {
         clearAll()
         resetDisplayValue = false;
     }
     displayValue.innerHTML = `${displayValue.innerHTML}${value}`;
+}
+
+function lastCharIsOperand() {
+    const previousValue = previousDisplayValue.innerHTML;
+    const lastChar = previousValue[previousValue.length - 1];
+    return ["+", "-", "*","/"].includes(lastChar)
 }
 
 function changeOperand(newOperand){
@@ -34,12 +34,23 @@ function selectOperand(operand) {
     if (lastCharIsOperand() & displayValue.innerHTML == ""){
        changeOperand(operand)
     } else {
-       previousDisplayValue.innerHTML  = `${previousDisplayValue.innerHTML}${displayValue.innerHTML}${operand}`;
+       const previousValue = previousDisplayValue.innerHTML == "" && displayValue.innerHTML == "" ? "0" : previousDisplayValue.innerHTML;
+       previousDisplayValue.innerHTML  = `${previousValue}${displayValue.innerHTML}${operand}`;
     }
     displayValue.innerHTML = "";
 }
+
+function isLastCharNotNumber(){
+    const previousValue = previousDisplayValue.innerHTML;
+    const lastChar = previousValue[previousValue.length - 1];
+    console.log(lastChar)
+    return !["1", "2", "3","4", "5", "6", "7", "8", "9", "0"].includes(lastChar)
+}
            
 function calculate() {
+    if (isLastCharNotNumber()) {
+        previousDisplayValue.innerHTML  = `${previousDisplayValue.innerHTML}0`;
+    }
     try {
         const operation = `${previousDisplayValue.innerHTML}${displayValue.innerHTML}`;
         previousDisplayValue.innerHTML = operation;
@@ -48,5 +59,6 @@ function calculate() {
         resetDisplayValue = true;
     } catch {
         displayValue.innerHTML = "Error";
+        resetDisplayValue = true;
     }
 }
