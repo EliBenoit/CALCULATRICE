@@ -1,4 +1,4 @@
- let resetDisplayValue = false;
+let resetDisplayValue = false;
 let displayValue = document.getElementById("current");
 let previousDisplayValue = document.getElementById("previous");
             
@@ -11,6 +11,12 @@ function clearAll () {
     previousDisplayValue.innerHTML = "";
 }
 
+function lastCharIsOperand() {
+    const previousValue = previousDisplayValue.innerHTML;
+    const lastChar = previousValue[previousValue.length - 1];
+    return ["+", "-", "*","/"].includes(lastChar)
+}
+
 function appendToDisplay(value) {
     if (resetDisplayValue) {
         clearAll()
@@ -19,8 +25,17 @@ function appendToDisplay(value) {
     displayValue.innerHTML = `${displayValue.innerHTML}${value}`;
 }
 
+function changeOperand(newOperand){
+    const previousValueWithoutOperand = previousDisplayValue.innerHTML.substring(0, previousDisplayValue.innerHTML.length - 1);
+    previousDisplayValue.innerHTML = previousValueWithoutOperand.concat(newOperand);
+}
+
 function selectOperand(operand) {
-    previousDisplayValue.innerHTML  = `${previousDisplayValue.innerHTML}${displayValue.innerHTML} ${operand} `;
+    if (lastCharIsOperand() & displayValue.innerHTML == ""){
+       changeOperand(operand)
+    } else {
+       previousDisplayValue.innerHTML  = `${previousDisplayValue.innerHTML}${displayValue.innerHTML}${operand}`;
+    }
     displayValue.innerHTML = "";
 }
            
